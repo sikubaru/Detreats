@@ -139,7 +139,6 @@ form.addEventListener('submit', e => {
   const w = window.open(url, '_blank');
   if (w) w.opener = null; else location.href = url;
 });
-$('#mitraWa').href = `https://wa.me/${WA}?text=` + encodeURIComponent('Hi Detreats, I am interested in a partnership and product samples.');
 
 // partnership tabs
 const tabs = [...document.querySelectorAll('[role=tab]')];
