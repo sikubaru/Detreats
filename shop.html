@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Detreats | Melting cheesecake and fudgy brownies</title>
+<meta name="description" content="Order Detreats Melted Cheesecake, Brownie Burnt Cheesecake and fudgy brownies on WhatsApp.">
+<meta name="theme-color" content="#F8EEAE">
+<meta property="og:title" content="Detreats | Made for every little moment">
+<meta property="og:description" content="Melting cheesecake and fudgy brownies. Order on WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/og.jpg">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lato:wght@300;400;700&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a href="index.html" class="logo"><img src="assets/logo.png" alt="Detreats" width="104" height="36"></a>
+  <nav aria-label="Main menu">
+    <a href="index.html#pick">Your tray</a>
+    <a href="#signature">Burnt cheesecake</a>
+    <a href="#melted">Melted</a>
+    <a href="#brownies">Brownies</a>
+    <a href="#mitra">Partnership</a>
+  </nav>
+  <button class="bag" id="openCart" aria-haspopup="dialog">Cart <b id="count">0</b></button>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <h1><span>Melts at</span><span>the first</span><span>spoonful.</span></h1>
+    <p>Soft cheesecake with a burnt caramel top, and fudgy brownies with dark choco melted inside.</p>
+    <div class="actions">
+      <a class="btn" href="#signature">Choose cheesecake</a>
+      <a class="btn ghost" href="#brownies">See brownies</a>
+    </div>
+    <p class="hand">made for every little moment</p>
+  </div>
+  <figure class="hero-photo">
+    <img id="heroImg" src="assets/hero.webp" alt="A spoonful of Melted Cheesecake lifted from its cup" fetchpriority="high">
+    <a class="sticker" href="#melted" aria-label="Melted Cheesecake, 22k per cup">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="ring" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs><text><textPath href="#ring" textLength="278">melted cheesecake • creamy and soft •</textPath></text></svg>
+      <strong>22k</strong>
+    </a>
+  </figure>
+</section>
+
+<div class="marquee" aria-hidden="true"><div id="track">
+  <span>Original</span><span>Almond</span><span>Cheese</span><span>Choco Chip</span><span>Lotus</span><span>Burnt Cheesecake</span><span>Melted Cheesecake</span>
+</div></div>
+
+<section class="signature" id="signature">
+  <div class="head">
+    <h2>Brownie Burnt Cheesecake</h2>
+    <p>Molten cheesecake on top, fudgy dark choco brownies underneath. Pick your size.</p>
+  </div>
+  <div class="stage">
+    <div class="shot"><img id="sizeImg" src="assets/size-half.webp" alt="Brownie Burnt Cheesecake Half size, 10 x 10 x 7 cm"></div>
+    <div class="panel">
+      <div class="sizes" role="radiogroup" aria-label="Size" id="sizes"></div>
+      <p class="dim" id="dim" aria-live="polite"></p>
+      <p class="price" id="sizePrice"></p>
+      <div class="buy">
+        <div class="step"><button type="button" data-q="-1" aria-label="Decrease">−</button><output id="sizeQty">1</output><button type="button" data-q="1" aria-label="Increase">+</button></div>
+        <button class="btn" id="addSize">Add to cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="melted" id="melted">
+  <div class="fan" id="fan">
+    <img src="assets/melt-1.webp" alt="Melted Cheesecake seen from above" loading="lazy">
+    <img src="assets/melt-2.webp" alt="A cup of Melted Cheesecake held in one hand" loading="lazy">
+    <img src="assets/melt-3.webp" alt="Several cups of Melted Cheesecake with one spoonful lifted" loading="lazy">
+  </div>
+  <div class="melted-copy">
+    <h2>Melted Cheesecake</h2>
+    <p>Creamy, rich and meltingly soft. One cup for one little moment.</p>
+    <p class="price">22k <small>/ cup</small></p>
+    <button class="btn" data-add="melted">Add 1 cup</button>
+  </div>
+</section>
+
+<section class="brownies" id="brownies">
+  <div class="head">
+    <h2>Fudgy Brownies</h2>
+    <p>Dark choco melted inside. Mix any flavours you like.</p>
+  </div>
+  <ul class="grid" id="grid"></ul>
+</section>
+
+<section class="how">
+  <h2>How to order</h2>
+  <ol>
+    <li><b>Pick your treats</b><span>Add flavours and sizes to your cart.</span></li>
+    <li><b>Fill in your details</b><span>Name, date, then pickup or delivery.</span></li>
+    <li><b><a href="https://wa.me/6285775874005" target="_blank" rel="noopener">Send via WhatsApp</a></b><span>Stock, delivery fee and payment are confirmed in the chat.</span></li>
+  </ol>
+</section>
+
+<section class="mitra" id="mitra">
+  <div class="mitra-copy">
+    <h2>Bring Detreats to your business</h2>
+    <p>Consistent flavour and quality, easy to offer your customers, with flexible partnership options.</p>
+    <div class="tabs" role="tablist" aria-label="Partnership options">
+      <button role="tab" id="t1" aria-controls="p1" aria-selected="true">Wholesale</button>
+      <button role="tab" id="t2" aria-controls="p2" aria-selected="false">Consignment</button>
+    </div>
+    <ul role="tabpanel" id="p1" aria-labelledby="t1">
+      <li>Choose the products and quantities that suit your business.</li>
+      <li>Order and delivery schedules are agreed together.</li>
+      <li>You manage your own inventory and sales.</li>
+    </ul>
+    <ul role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <li>Detreats products are placed at your location for sale.</li>
+      <li>Product selection and initial stock quantities are agreed together.</li>
+      <li>Sales reporting and payment schedules are agreed in advance.</li>
+    </ul>
+    <a class="btn light" id="mitraWa" target="_blank" rel="noopener" href="https://wa.me/6285775874005">Ask about partnership and samples</a>
+  </div>
+  <img src="assets/spoon.webp" alt="A spoonful of melting cheesecake" loading="lazy">
+</section>
+</main>
+
+<footer>
+  <img src="assets/trio.webp" alt="Three sizes of Brownie Burnt Cheesecake" loading="lazy">
+  <div>
+    <img src="assets/logo.png" alt="Detreats" width="150" height="52">
+    <p class="hand">made for every little moment</p>
+    <p><a href="https://wa.me/6285775874005" target="_blank" rel="noopener">WhatsApp 0857-7587-4005</a><br>
+    <a href="https://instagram.com/detreats_" target="_blank" rel="noopener">Instagram @detreats_</a></p>
+  </div>
+</footer>
+
+<button class="dock" id="dock" hidden><span id="dockInfo"></span><b>View cart</b></button>
+<div class="toast" id="toast" role="status"></div>
+
+<dialog id="cart" aria-labelledby="cartTitle">
+  <div class="sheet">
+    <div class="sheet-top"><h2 id="cartTitle">Your cart</h2><button type="button" class="x" id="closeCart" aria-label="Close">×</button></div>
+    <div id="empty" class="empty"><p>Your cart is empty.</p><button type="button" class="btn" id="browse">Browse treats</button></div>
+    <form id="order">
+      <ul id="lines"></ul>
+      <p class="total"><span>Subtotal</span><b id="total"></b></p>
+      <label>Name<input name="nama" required autocomplete="name"></label>
+      <fieldset><legend>Pickup or delivery</legend>
+        <label><input type="radio" name="cara" value="Pickup" checked> Pickup</label>
+        <label><input type="radio" name="cara" value="Delivery"> Delivery</label>
+      </fieldset>
+      <label id="addr" hidden>Delivery address<textarea name="alamat" rows="2" autocomplete="street-address"></textarea></label>
+      <label>Date<input type="date" name="tanggal" required></label>
+      <label>Notes (optional)<textarea name="catatan" rows="2"></textarea></label>
+      <button class="btn" type="submit">Send order via WhatsApp</button>
+      <p class="note">Delivery fee not included. Orders are processed once confirmed in the chat.</p>
+    </form>
+  </div>
+</dialog>
+<script src="products.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

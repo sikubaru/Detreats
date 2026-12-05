@@ -9,8 +9,9 @@ Static site (HTML, CSS, JavaScript). No install or build step.
 4. After a few minutes the site is at `https://USERNAME.github.io/detreats/`.
 
 ## Editing
-- WhatsApp number and prices: top of `script.js`.
-- Also in `index.html`: the WhatsApp number (footer, partnership button) and the 22k Melted Cheesecake price.
+- `index.html` is the opening tray page; `shop.html` is the full menu. Both share one cart.
+- WhatsApp number and prices: `products.js`.
+- Also in `shop.html` and `index.html`: the WhatsApp number (footer, partnership button) and the 22k Melted Cheesecake price.
 - Photos: replace files in `assets/` using the same names.
 
 ## Link previews

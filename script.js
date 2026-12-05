@@ -1,28 +1,10 @@
-// ===== EDIT HERE: WhatsApp number, products and prices =====
-const WA = '6285775874005';
-const P = {
-  half:     {name:'Burnt Cheesecake Half',    price:130000, img:'size-half',    size:'10 × 10 × 7 cm'},
-  quarter:  {name:'Burnt Cheesecake Quarter', price:70000,  img:'size-quarter', size:'10 × 5 × 7 cm'},
-  small:    {name:'Burnt Cheesecake Small',   price:37000,  img:'size-small',   size:'10 × 2.5 × 7 cm'},
-  melted:   {name:'Melted Cheesecake (cup)',  price:22000,  img:'melt-1'},
-  original: {name:'Original Brownies',        price:10000,  img:'original'},
-  almond:   {name:'Almond Brownies',          price:10000,  img:'almond'},
-  cheese:   {name:'Cheese Brownies',          price:10000,  img:'cheese'},
-  chocochip:{name:'Choco Chip Brownies',      price:10000,  img:'chocochip'},
-  lotus:    {name:'Lotus Brownies',           price:12000,  img:'lotus'}
-};
-// ===========================================================
 const $ = s => document.querySelector(s);
 const rp = n => 'Rp' + n.toLocaleString('en-US');
 const k = n => n / 1000 + 'k';
 const src = id => `assets/${P[id].img}.webp`;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-let cart = {};
-try {
-  const saved = JSON.parse(localStorage.getItem('detreats-cart')) || {};
-  for (const id in saved) if (P[id] && saved[id] > 0) cart[id] = Math.min(99, Math.floor(saved[id]));
-} catch {}
+let cart = loadCart();
 
 // brownies
 $('#grid').innerHTML = ['original','lotus','almond','cheese','chocochip'].map(id => `
@@ -72,7 +54,7 @@ function render() {
   $('#empty').hidden = n > 0; $('#order').hidden = !n;
   $('#dock').hidden = !n || $('#cart').open;
   $('#dockInfo').textContent = `${n} item, ${rp(sum)}`;
-  try { localStorage.setItem('detreats-cart', JSON.stringify(cart)); } catch {}
+  saveCart(cart);
 }
 let timer;
 function toast(msg) {
@@ -161,3 +143,9 @@ function onScroll() {
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
 onScroll();
 render();
+
+// keep the cart in sync with the tray page (back button, other tabs)
+const resync = () => { cart = loadCart(); render(); };
+addEventListener('pageshow', e => { if (e.persisted) resync(); });
+addEventListener('storage', resync);
+if (location.hash === '#cart') { history.replaceState(null, '', location.pathname); open(); }
